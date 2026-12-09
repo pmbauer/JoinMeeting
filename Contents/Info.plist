@@ -12,21 +12,23 @@
 	<string>1.0</string>
 	<key>LBDescription</key>
 	<dict>
-		<key>LBSummary</key>
-		<string>Opens the video conference link of a meeting that starts within 10 minutes or is in progress. If several meetings qualify, lists them to pick from. Google Meet links open in Google Chrome, other links in their default app.</string>
 		<key>LBRequirements</key>
 		<string>LaunchBar needs full access to Calendars (System Settings › Privacy &amp; Security › Calendars).</string>
+		<key>LBSummary</key>
+		<string>Opens the video conference link of a meeting that starts within 10 minutes or is in progress. If several meetings qualify, lists them to pick from. Google Meet links open in Google Chrome, other links in their default app.</string>
 	</dict>
+	<key>LBRequirements</key>
+	<string>LaunchBar needs full access to Calendars (System Settings › Privacy &amp; Security › Calendars).</string>
 	<key>LBScripts</key>
 	<dict>
 		<key>LBDefaultScript</key>
 		<dict>
-			<key>LBScriptName</key>
-			<string>default.js</string>
+			<key>LBKeepWindowActive</key>
+			<true/>
 			<key>LBReturnsResult</key>
 			<true/>
-			<key>LBRequiresArgument</key>
-			<false/>
+			<key>LBScriptName</key>
+			<string>default.js</string>
 		</dict>
 	</dict>
 </dict>
