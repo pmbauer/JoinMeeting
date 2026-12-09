@@ -1,0 +1,48 @@
+name: Release Join Meeting
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build universal LaunchBar action
+        shell: bash
+        run: |
+          bundle="$RUNNER_TEMP/Join Meeting.lbaction"
+          mkdir -p "$bundle/Contents/Scripts"
+          cp Contents/Info.plist LICENSE "$bundle/Contents/"
+          cp Contents/Scripts/{default.js,active-meetings.swift} "$bundle/Contents/Scripts/"
+
+          sdk="$(xcrun --sdk macosx --show-sdk-path)"
+          for arch in arm64 x86_64; do
+            xcrun --sdk macosx swiftc -O -sdk "$sdk" -target "$arch-apple-macosx14.0" \
+              Contents/Scripts/active-meetings.swift -o "$RUNNER_TEMP/active-meetings-$arch"
+          done
+
+          helper="$bundle/Contents/Scripts/active-meetings"
+          xcrun lipo -create "$RUNNER_TEMP/active-meetings-arm64" "$RUNNER_TEMP/active-meetings-x86_64" \
+            -output "$helper"
+          chmod 755 "$helper"
+          codesign --force --sign - "$helper"
+          codesign --verify --strict "$helper"
+          plutil -lint "$bundle/Contents/Info.plist"
+          ditto -c -k --keepParent --norsrc "$bundle" "$RUNNER_TEMP/Join-Meeting.zip"
+
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(git rev-parse --short=8 HEAD)"
+          gh release create "build-$sha" "$RUNNER_TEMP/Join-Meeting.zip" \
+            --target "$GITHUB_SHA" --title "Join Meeting ($sha)" --generate-notes
