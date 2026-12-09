@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIconFile</key>
+	<string>symbol:video.fill</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.paulbauer.LaunchBar.action.JoinMeeting</string>
+	<key>CFBundleName</key>
+	<string>Join Meeting</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>LBDescription</key>
+	<dict>
+		<key>LBSummary</key>
+		<string>Opens the video conference link of a meeting that starts within 10 minutes or is in progress. If several meetings qualify, lists them to pick from. Google Meet links open in Google Chrome, other links in their default app.</string>
+		<key>LBRequirements</key>
+		<string>LaunchBar needs full access to Calendars (System Settings › Privacy &amp; Security › Calendars).</string>
+	</dict>
+	<key>LBScripts</key>
+	<dict>
+		<key>LBDefaultScript</key>
+		<dict>
+			<key>LBScriptName</key>
+			<string>default.js</string>
+			<key>LBReturnsResult</key>
+			<true/>
+			<key>LBRequiresArgument</key>
+			<false/>
+		</dict>
+	</dict>
+</dict>
+</plist>
